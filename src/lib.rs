@@ -13,6 +13,7 @@ pub enum KeyType {
     MlDsa44 = 0x1205,
     MlDsa65 = 0x1207,
     MlDsa87 = 0x1208,
+    SlhDsaSha2_128s = 0x1220,
 }
 
 impl KeyType {
@@ -26,6 +27,7 @@ impl KeyType {
             Self::MlDsa44 => "ml-dsa-44",
             Self::MlDsa65 => "ml-dsa-65",
             Self::MlDsa87 => "ml-dsa-87",
+            Self::SlhDsaSha2_128s => "slh-dsa-sha2-128s",
         }
     }
 }
@@ -42,6 +44,7 @@ impl TryFrom<u64> for KeyType {
             0x1205 => Self::MlDsa44,
             0x1207 => Self::MlDsa65,
             0x1208 => Self::MlDsa87,
+            0x1220 => Self::SlhDsaSha2_128s,
             other => return Err(Error::UnknownKeyType(other)),
         })
     }
